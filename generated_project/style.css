@@ -1,0 +1,118 @@
+:root {
+  /* Color palette */
+  --bg-color: #f0f0f0;
+  --calc-bg: #ffffff;
+  --primary-color: #4a90e2;
+  --operator-color: #ff9500;
+  --clear-color: #ff3b30;
+  --text-color: #333333;
+  --display-bg: #eaeaea;
+
+  /* Typography */
+  --font-size: 1.2rem;
+  --display-font-size: 2rem;
+
+  /* Layout */
+  --spacing: 10px;
+  --button-radius: 6px;
+}
+
+/* Global body styling */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-color);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-color);
+}
+
+/* Calculator container */
+#calculator {
+  width: 320px;
+  max-width: 100%;
+  background: var(--calc-bg);
+  padding: var(--spacing);
+  border-radius: var(--button-radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Display area */
+.display {
+  font-size: var(--display-font-size);
+  text-align: right;
+  padding: var(--spacing);
+  border: 2px solid var(--primary-color);
+  border-radius: var(--button-radius);
+  background: var(--display-bg);
+  color: var(--text-color);
+  min-height: 2.5rem;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+/* Buttons grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing);
+  margin-top: var(--spacing);
+}
+
+/* Base button styling */
+.btn {
+  font-size: var(--font-size);
+  padding: var(--spacing);
+  border: none;
+  border-radius: var(--button-radius);
+  background: var(--primary-color);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover,
+.btn:focus {
+  background: #357ab8; /* Slightly darker primary */
+  outline: none;
+  transform: translateY(1px);
+}
+
+/* Specific button types */
+.btn-operator {
+  background: var(--operator-color);
+}
+
+.btn-operator:hover,
+.btn-operator:focus {
+  background: #e68a00; /* Darker operator */
+}
+
+.btn-clear {
+  background: var(--clear-color);
+}
+
+.btn-clear:hover,
+.btn-clear:focus {
+  background: #c1271f; /* Darker clear */
+}
+
+.btn-equals {
+  background: var(--operator-color);
+}
+
+.btn-equals:hover,
+.btn-equals:focus {
+  background: #e68a00;
+}
+
+/* Responsive adjustments for very small screens */
+@media (max-width: 400px) {
+  :root {
+    --font-size: 1rem;
+    --display-font-size: 1.5rem;
+    --spacing: 6px;
+  }
+}
